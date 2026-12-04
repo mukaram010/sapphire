@@ -302,7 +302,7 @@
                 id: MobileHigh,
                 // 8 GB phones, which Android reports a little under 8 GiB; §3.1 budgets 2.8 GB.
                 select_when: [
-                    (gpus: [Integrated], min_ram_mib: 7000),
+                    (gpus: [Integrated], min_ram_mib: 7600),
                 ],
                 frame_rate: 60,
                 gpu_frame_ms: 13.0,
