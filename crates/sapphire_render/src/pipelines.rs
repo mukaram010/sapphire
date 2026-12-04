@@ -3036,7 +3036,7 @@ fn build_surface(
     let (module, _) = modules.surface(variant.shading);
     // The permutation's constants, then the shadows' (M1 R4), which fog cards don't receive.
     let mut constants = variant.constants();
-    if variant.shading != Shading::FogCard {
+    if !matches!(variant.shading, Shading::Character(_) | Shading::FogCard) {
         constants.extend(target.shadows.iter().flatten());
     }
     let (mut fragment, mut cull) = (None, Some(wgpu::Face::Back));
@@ -3129,7 +3129,7 @@ fn build_outline(
     // The coverage's constants, then the shadows' (M1 R4): lit lines receive them. Under MSAA a
     // fading character's lines cover its surfaces' samples (M1 C7).
     let mut constants = coverage.constants().to_vec();
-    constants.extend(target.shadows.iter().flatten());
+
     let covered = target.covered(coverage);
     constants.extend(covered);
     constants.extend(target.character_switches.iter().copied());
@@ -3393,7 +3393,6 @@ fn build_through_hair(
     variant: SurfaceVariant,
 ) -> wgpu::RenderPipeline {
     let mut constants = variant.constants();
-    constants.extend(target.shadows.iter().flatten());
     // Under MSAA a fading character's eyes cover its surfaces' samples (M1 C7).
     let covered = target.covered(variant.coverage);
     constants.extend(covered);
